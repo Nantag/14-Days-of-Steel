@@ -8,6 +8,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--night); scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+#app { overflow-x: clip; }
 body { margin: 0; color: var(--text); background: var(--night); font: 400 1.0625rem/1.65 var(--gothic); overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
