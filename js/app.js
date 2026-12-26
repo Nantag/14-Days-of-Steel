@@ -1,5 +1,6 @@
-import * as D from './data.js?v=2';
-import { sparks, reveal, cut } from './fx.js?v=2';
+import * as D from './data.js?v=3';
+import { duel } from './duel.js?v=3';
+import { sparks, reveal, cut, pass, scenes } from './fx.js?v=3';
 
 const LANGS = ['en', 'it', 'ru'];
 const PAGES = ['days', 'dojos', 'blades', 'steel', 'miyako', 'help'];
@@ -78,7 +79,7 @@ const home = () => `
 
 <section class="washi"><div class="wrap">
   ${head(D.HOME.story)}
-  <div class="acts">${D.ACTS.map(a => `<article class="act rv">${ja(a.kanji, 'act-ja')}<div><p class="act-when">${t(D.UI.week[a.when])}</p><h3>${t(a.name)}</h3><p>${t(a.text)}</p></div></article>`).join('')}</div>
+  <div class="acts">${D.ACTS.map(a => `<article class="act rv">${ja(a.kanji, 'act-ja')}<div><p class="act-when">${t(a.when)}</p><h3>${t(a.name)}</h3><p>${t(a.text)}</p></div></article>`).join('')}</div>
   <p class="oath rv">${t(D.UI.permadeath)}</p>
 </div></section>
 
@@ -108,7 +109,7 @@ const dojos = () => `${top(D.DOJO_PAGE.title, D.DOJO_PAGE.intro, '道')}
 <section class="wrap narrow">${head(D.DOJO_PAGE.points)}<table class="points"><tbody>${D.POINTS.map(([a, n]) => `<tr><th scope="row">${t(a)}</th><td>${n}</td></tr>`).join('')}</tbody></table><p class="note">${t(D.DOJO_PAGE.pointsNote)}</p></section>`;
 
 const blades = () => `${top(D.BLADE_PAGE.title, D.BLADE_PAGE.intro, '刀')}
-${D.BLADES.map((b, i) => `<section class="keeper ${i % 2 ? 'flip' : ''}" id="${b.id}" style="--c:${b.color}"><div class="wrap wide">
+${D.BLADES.map((b, i) => `<section class="keeper ${i % 2 ? 'flip' : ''}" id="${b.id}" data-blade="${b.id}" style="--c:${b.color}"><div class="wrap wide">
   ${ja(b.kanji, 'keeper-ja')}
   <div class="keeper-fig rv">${img(`keepers/${b.keeper}`, `${b.who}, ${t(b.title)}`)}</div>
   <div class="keeper-text rv"><p class="keeper-kind">${t(b.kind)}</p><h2 translate="no">${b.name}</h2><p class="keeper-line">${t(b.line)}</p><p>${t(b.text)}</p>
@@ -142,6 +143,15 @@ const L3 = {
 
 /* ---------- running ---------- */
 const VIEWS = { '': home, days, dojos, blades, steel, miyako, help };
+/** What the address says, or with keep the same place again in another language. A katana goes through what was there. */
+let opened = false;
+function show(keep) {
+  const front = !location.hash.replace(/^#\/?/, '');
+  if (!opened && front) draw(keep);                          // the front page has a sword of its own for this
+  else cut(() => draw(keep), !opened);
+  document.body.classList.toggle('came', opened);
+  opened = true;
+}
 function draw(keep) {
   const [page = '', at] = location.hash.replace(/^#\/?/, '').split('/');
   const view = VIEWS[page] ? page : '';
@@ -157,11 +167,12 @@ function draw(keep) {
   menu(false);
   countdown();
   reveal();
-  if (keep) return;
-  cut(view === '');
+  duel($('.hero-sword'));
+  if (keep) return scenes();
   const spot = at && document.getElementById(at);
   if (spot) requestAnimationFrame(() => spot.scrollIntoView({ block: 'start', behavior: 'instant' }));
   else scrollTo({ top: 0, behavior: 'instant' });
+  requestAnimationFrame(scenes);
 }
 function menu(open) {
   document.body.classList.toggle('menu-open', open);
@@ -183,18 +194,19 @@ document.addEventListener('click', e => {
   else if (b.dataset.lang) {
     lang = b.dataset.lang;
     try { localStorage.setItem('steel-lang', lang); } catch { /* storage blocked */ }
-    draw(true);
+    show(true);
     $(`#langs [data-lang="${lang}"]`).focus();
   } else if (b.dataset.day) {
     picked = +b.dataset.day;
     document.querySelectorAll('[data-day]').forEach(x => x.setAttribute('aria-pressed', x === b));
     const card = $('#daycard');
     card.innerHTML = dayCard(picked);
+    pass(card, { time: 420, y: card.offsetHeight * .35, back: picked % 2 === 1 });
   } else if (b.dataset.copy) navigator.clipboard?.writeText(b.dataset.copy).then(() => toast(t(D.UI.copied)));
   else if (b.closest('#nav')) menu(false);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
-addEventListener('hashchange', () => { draw(); $('#app').focus({ preventScroll: true }); });
+addEventListener('hashchange', () => { show(); $('#app').focus({ preventScroll: true }); });
 addEventListener('scroll', () => document.body.classList.toggle('scrolled', scrollY > 30), { passive: true });
-draw();
+show();
 sparks($('#sparks'));

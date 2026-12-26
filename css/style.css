@@ -8,7 +8,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--night); scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
-#app { overflow-x: clip; }
+#app { position: relative; overflow-x: clip; }
+.flyer { position: absolute; max-width: none; z-index: 30; pointer-events: none; filter: brightness(1.2) drop-shadow(0 0 14px rgb(255 255 255 / .4)); }
 body { margin: 0; color: var(--text); background: var(--night); font: 400 1.0625rem/1.65 var(--gothic); overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
@@ -92,6 +93,8 @@ time { color: var(--hot); font-weight: 700; }
 .hero-ja { position: absolute; z-index: 1; right: clamp(1.2rem, 4vw, 4.5rem); top: 40vh; writing-mode: vertical-rl; font: 400 clamp(2.8rem, 5vw, 5.4rem)/1 var(--brush); color: var(--torii); }
 .hero-city { position: relative; z-index: 1; margin-top: auto; }
 .hero-city img { width: max(100%, 62rem); max-width: none; position: relative; left: 50%; translate: -50% 0; margin-top: clamp(-5rem, -4vw, 0rem); -webkit-mask: linear-gradient(#000 84%, transparent); mask: linear-gradient(#000 84%, transparent); }
+
+.duel { position: absolute; left: 0; rotate: 2.5deg; pointer-events: none; }
 
 /* heads */
 .head { max-width: 44rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
@@ -264,16 +267,19 @@ kbd { display: inline-block; padding: .3rem .6rem; background: var(--ink); color
   .hero-sword { animation: thrust .42s .25s cubic-bezier(.12, .9, .2, 1) backwards; }
   .title .l1, .sun i:first-child { animation: slip .5s .52s cubic-bezier(.1, 1, .2, 1) backwards; } .title .l2, .sun i:last-child { animation: slip .5s .52s cubic-bezier(.1, 1, .2, 1) backwards; }
   .hero::before { content: ''; position: absolute; inset: 0; z-index: 9; background: #fff; opacity: 0; pointer-events: none; animation: flash .22s .5s linear; }
-  /* a new page: the dark is cut in two and falls apart */
-  .cut { position: fixed; inset: 0; z-index: 45; pointer-events: none; }
-  .cut::before, .cut::after { content: ''; position: absolute; inset: -2px; background: #0b0a0e; animation: fall .5s .09s cubic-bezier(.6, 0, .3, 1) forwards; }
-  .cut::before { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 66%); --to: translate(9vw, -72vh); } .cut::after { clip-path: polygon(0 66%, 100% 34%, 100% 100%, 0 100%); --to: translate(-9vw, 72vh); }
-  .cut i { position: absolute; left: -10%; right: -10%; top: 50%; height: 3px; background: linear-gradient(90deg, transparent, #fff 12% 88%, transparent); rotate: calc(-1 * atan2(32vh, 100vw)); z-index: 1; animation: edge .3s cubic-bezier(.7, 0, .2, 1) forwards; }
+  /* a new page: a katana goes through the old one, and it falls apart */
+  .cut { position: fixed; inset: 0; z-index: 55; pointer-events: none; overflow: clip; }
+  .half { position: absolute; inset: 0; overflow: clip; background: var(--night); will-change: transform; }
+  .half.up { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 66%); } .half.down { clip-path: polygon(0 66%, 100% 34%, 100% 100%, 0 100%); }
+  .half *, .half *::before, .half *::after { animation: none !important; transition: none !important; }
+  .cut-page { position: absolute; left: 0; }
+  .cut > i { position: absolute; left: 50%; top: 50%; height: 4px; background: #fff; box-shadow: 0 0 18px 2px var(--hot); translate: -50% -50%; rotate: calc(-1 * atan2(32vh, 100vw)); }
+  .cut-sword { position: absolute; left: 50%; top: 50%; max-width: none; filter: brightness(1.25) drop-shadow(0 0 16px rgb(255 255 255 / .45)); }
+  .waits { opacity: 0; }
+  .came .hero-sword, .came .title .l1, .came .title .l2, .came .hero .sun i, .came .hero::before { animation-delay: .62s; }
   @keyframes thrust { from { transform: translateX(-135%) rotate(-1deg); } }
   @keyframes slip { from { transform: none; } }
   @keyframes flash { 0% { opacity: 0; } 20% { opacity: .85; } 100% { opacity: 0; } }
-  @keyframes fall { to { transform: var(--to); } }
-  @keyframes edge { 0% { opacity: 1; clip-path: inset(0 100% 0 0); } 45% { opacity: 1; clip-path: inset(0); } 100% { opacity: 0; clip-path: inset(0 0 0 100%); } }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 

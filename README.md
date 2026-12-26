@@ -23,6 +23,12 @@ After a change, raise the number in every `?v=…` (in `index.html` and at the t
 
 in this folder, then open http://localhost:8774. Opening `index.html` with a double click does not work.
 
+## The fight on the giant sword
+
+Now and then two of the bosses fight on the front page's sword until one loses their head. How often: `CHANCE` at the top of `js/duel.js` (0.4 is four in ten, tried again every 20 seconds while somebody stays at the top). To see it for sure, add `?fight` to the address: `http://localhost:8774/?fight`. `?fight=end` shows only the last blow.
+
 ## Pictures
+
+The logo and the square icon are in `img/logo`.
 
 The swords, bosses, items, crests and buildings are drawn from the game's own models.
