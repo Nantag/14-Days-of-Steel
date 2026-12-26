@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>14 Days of Steel</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    // A mistyped path (e.g. /blades): to the page of the same name
+    var base = location.pathname.split('/').slice(0, 2).join('/') + '/';
+    var page = location.pathname.slice(base.length).replace(/\/+$/, '');
+    location.replace(base + (page ? '#/' + page : ''));
+  </script>
+</head>
+<body style="background:#0b0a0e"></body>
+</html>

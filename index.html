@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>14 Days of Steel</title>
+  <script>
+    // The language before anything shows: the stored choice, else the browser's own, else English (as in js/app.js).
+    (function () {
+      var ours = ['en', 'it', 'ru'], html = document.documentElement, stored = '';
+      var theirs = (navigator.languages || [navigator.language || '']).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+      try { stored = localStorage.getItem('steel-lang'); } catch (e) { /* storage blocked */ }
+      html.lang = ours.indexOf(stored) >= 0 ? stored : theirs.filter(function (l) { return ours.indexOf(l) >= 0; })[0] || 'en';
+      if (ours.indexOf(theirs[0]) >= 0) html.setAttribute('translate', 'no');
+    })();
+  </script>
+  <meta name="description" content="A two-week katana event in Minecraft. Three dojos, six legendary blades, one final war. On the last night, death is permanent." />
+  <meta name="theme-color" content="#0b0a0e" />
+  <meta property="og:title" content="14 Days of Steel" />
+  <meta property="og:description" content="Three dojos. Six legendary blades. One final war. On the last night, death is permanent." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://nantag.github.io/14-Days-of-Steel/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23cf1420'/%3E%3Cpath d='M8 50 54 10l4 2-44 44z' fill='%23fbeedd'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Sofia+Sans+Extra+Condensed:ital,wght@1,900&family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+</head>
+<body>
+  <a class="skip" id="skip" href="#app">Skip to content</a>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#/" translate="no"><i aria-hidden="true"></i><span>14 Days of Steel</span></a>
+    <nav id="nav" class="nav" aria-label="Main"></nav>
+    <div class="langs" id="langs" role="group" aria-label="Language / Lingua / Язык" translate="no"></div>
+    <button id="menu" class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+  <footer id="footer" class="footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:6rem 1.5rem;text-align:center">14 Days of Steel. A two-week katana event in Minecraft. This page needs JavaScript.</p></noscript>
+  <script type="module" src="js/app.js?v=2"></script>
+</body>
+</html>
