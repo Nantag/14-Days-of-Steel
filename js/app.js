@@ -1,4 +1,4 @@
-import * as D from './data.js?v=3';
+import * as D from './data.js?v=4';
 import { duel } from './duel.js?v=3';
 import { sparks, reveal, cut, pass, scenes } from './fx.js?v=3';
 

@@ -8,7 +8,7 @@ export const SITE = {
   launch: '',
   // The server's address. Empty = TBA.
   ip: '',
-  discord: 'https://discord.gg/TE95wjjEhD',
+  discord: 'https://discord.gg/x6eQvHfnTT',
   version: 'Java Edition 26.2',
 };
 
